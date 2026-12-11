@@ -268,6 +268,11 @@ def detect_backend():
     """PAN 빌드: GPU를 자동 감지해서 PyTorch 백엔드를 고른다 (질문 없음)."""
     if platform.system() == "Darwin":
         return "macos"
+    forced = os.environ.get("PAN_BACKEND", "").strip().lower()
+    if forced in ("cu130", "cu126", "cpu"):
+        # 오프라인 패키지를 다른 PC용으로 만들 때: 이 PC의 GPU와 상관없이 지정한 백엔드로 설치
+        print(f"[GPU 감지 생략] PAN_BACKEND={forced} 로 설치합니다.")
+        return forced
     try:
         out = subprocess.check_output(
             ["nvidia-smi", "--query-gpu=name,driver_version,memory.total", "--format=csv,noheader"],
