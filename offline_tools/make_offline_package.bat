@@ -15,21 +15,20 @@ if not exist "%ZIP%" (
 )
 
 echo.
-echo  1/4  Extracting program to %APP%
-if exist "%APP%\.venv" (
-  echo       Already installed there - reusing it.
-) else (
-  if not exist "C:\Tools" mkdir "C:\Tools"
-  powershell -NoProfile -ExecutionPolicy Bypass -Command "Expand-Archive -LiteralPath '%ZIP%' -DestinationPath 'C:\Tools' -Force"
-  if not exist "%APP%\install.bat" ( echo [ERROR] extract failed & pause & exit /b 1 )
-)
+echo  1/4  Extracting program (PAN.7) to %APP%
+if not exist "C:\Tools" mkdir "C:\Tools"
+if exist "%APP%\.venv" echo       Existing install found - updating program files, keeping models.
+powershell -NoProfile -ExecutionPolicy Bypass -Command "Expand-Archive -LiteralPath '%ZIP%' -DestinationPath 'C:\Tools' -Force"
+if not exist "%APP%\install.bat" ( echo [ERROR] extract failed & pause & exit /b 1 )
 
 echo.
 echo  2/4  Installing Python, packages (CUDA 13.0) and ALL models  (~13GB, can take 30+ min)
 echo       When the installer says "Press any key", press a key to continue here.
 set "PAN_BACKEND=cu130"
+set "PAN_AUTO=reinstall"
 call "%APP%\install.bat"
 set "PAN_BACKEND="
+set "PAN_AUTO="
 
 echo.
 echo  3/4  Checking that everything was downloaded

@@ -503,6 +503,11 @@ def main():
         setup()
         return
 
+    if os.environ.get("PAN_AUTO", "").strip().lower() == "reinstall":
+        # 오프라인 패키지 만들기: 메뉴 없이 재설치/복구 (패키지 + 빠진 모델)
+        setup(reinstall=True)
+        return
+
     if is_app_running():
         print("\n[경고] Sammie-Roto가 실행 중입니다. 먼저 종료한 뒤 다시 실행하세요.")
         if input("그래도 계속할까요? (y/N): ").strip().lower() != "y":
